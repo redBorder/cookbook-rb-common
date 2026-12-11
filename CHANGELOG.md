@@ -1,6 +1,14 @@
 cookbook-rb-common CHANGELOG
 ===============
 
+## 4.1.0
+
+  - Miguel Negrón
+    - [bb85923] Merge pull request #15 from redBorder/improvement/#27550_add_redborder_logo_to_motd
+  - manegron
+    - [bb85923] Merge pull request #15 from redBorder/improvement/#27550_add_redborder_logo_to_motd
+    - [acfd1d8] Add shared motd helper with redborder logo
+
 ## 4.0.3
 
   - manegron
