@@ -1,6 +1,13 @@
 cookbook-rb-common CHANGELOG
 ===============
 
+## 4.1.1
+
+  - Miguel Negrón
+    - [fd2f692] Merge pull request #16 from redBorder/feature/sbom
+  - manegron
+    - [fd2f692] Generate the SBOM and the vulnerability report of each release
+
 ## 4.1.0
 
   - Miguel Negrón
