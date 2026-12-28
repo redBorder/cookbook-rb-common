@@ -54,6 +54,43 @@ action :configure do
     end
   end
 
+  # CA of the manager, only for the sensors
+  manager_ca = RbCommon::ManagerCa.fetch if node['redborder']['sensor_id'].to_i > 0
+
+  if manager_ca
+    # These services only read the CA when they start
+    ca_services = %w(redborder-monitor k2http)
+
+    ca_services.each do |ca_service|
+      execute "restart_#{ca_service}_manager_ca" do
+        command "systemctl restart #{ca_service}"
+        only_if "systemctl is-active --quiet #{ca_service}"
+        action :nothing
+      end
+    end
+
+    file RbCommon::ManagerCa::PATH do
+      content manager_ca
+      owner 'root'
+      group 'root'
+      mode '644'
+      ca_services.each { |ca_service| notifies :run, "execute[restart_#{ca_service}_manager_ca]", :delayed }
+    end
+
+    execute 'update_ca_trust' do
+      command 'update-ca-trust extract'
+      action :nothing
+    end
+
+    file RbCommon::ManagerCa::TRUST_ANCHOR do
+      content manager_ca
+      owner 'root'
+      group 'root'
+      mode '644'
+      notifies :run, 'execute[update_ca_trust]', :immediately
+    end
+  end
+
   # CLI Banner configuration
   template '/etc/cli_banner' do
     source 'cli_banner.erb'
