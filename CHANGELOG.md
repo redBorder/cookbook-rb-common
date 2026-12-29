@@ -1,6 +1,13 @@
 cookbook-rb-common CHANGELOG
 ===============
 
+## 4.2.0
+
+  - Miguel Negrón
+    - [ba74fcc] Merge pull request #17 from redBorder/feature/#27856_chef_run_status
+  - manegron
+    - [ba74fcc] Keep the result of every chef-client run in the node
+
 ## 4.1.1
 
   - Miguel Negrón
