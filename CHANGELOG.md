@@ -1,6 +1,13 @@
 cookbook-rb-common CHANGELOG
 ===============
 
+## 4.2.2
+
+  - Miguel Negrón
+    - [64de2eb] Merge pull request #23 from redBorder/improvement/#28023_actions_node24
+  - manegron
+    - [2ca50a6] Update the pinned actions to their Node 24 versions
+
 ## 4.2.1
 
   - Miguel Negrón
