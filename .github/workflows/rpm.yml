@@ -17,7 +17,7 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0
@@ -76,13 +76,6 @@ jobs:
         run: |
           find ./rpms -type f -not -name '*.rpm' -exec rm {} \;
 
-      - name: Generate Gemfile.lock (if needed)
-        if: success()
-        run: |
-          if [ -f Gemfile ] && [ ! -f Gemfile.lock ]; then
-            bundle lock || true
-          fi
-
       # SBOM (SPDX) and scan report of the release (LINCE task 25): the source without the
       # workflows and the payload of the built RPMs (the binaries carry their modules and Go
       # version). A Critical or High vulnerability with a fix stops the release
@@ -113,6 +106,10 @@ jobs:
         run: |
           syft scan dir:. --exclude './.github/**' --exclude './rpms/**' --source-name "${{ github.event.repository.name }}" --source-version "${{ env.TAG }}" -o spdx-json="${{ github.event.repository.name }}-sbom.spdx.json"
 
+      # What the cookbook brings with it: the cookbooks it depends on and the packages it installs
+      - name: Add the dependencies of the cookbook to the SBOM
+        run: python3 .github/sbom-cookbook-deps.py "${{ github.event.repository.name }}-sbom.spdx.json" resources
+
       - name: Scan SBOM with Trivy
         run: |
           trivy sbom --format json --output "${{ github.event.repository.name }}-vulnerabilities.json" "${{ github.event.repository.name }}-sbom.spdx.json"
@@ -120,7 +117,7 @@ jobs:
 
       - name: Release
         if: success()
-        uses: softprops/action-gh-release@de2c0eb89ae2a093876385947365aca7b0e5f844 # v1
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
         with:
           files: |
             ./rpms/*
