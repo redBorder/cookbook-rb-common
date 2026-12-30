@@ -1,6 +1,13 @@
 cookbook-rb-common CHANGELOG
 ===============
 
+## 4.2.3
+
+  - Miguel Negrón
+    - [6017da5] Merge pull request #24 from redBorder/improvement/#28026_cookbook_sbom_deps
+  - manegron
+    - [b3c5260] Add the cookbook dependencies and the installed packages to the SBOM
+
 ## 4.2.2
 
   - Miguel Negrón
