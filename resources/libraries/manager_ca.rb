@@ -25,6 +25,9 @@ module RbCommon
       hosts << "webui.#{cdomain}" if ::File.exist?("#{SCRIPTS}/rb_get_sensor_rules.rb")
       hosts << "data.#{cdomain}" if ::File.exist?("#{SCRIPTS}/rb_get_bulkstats_columns.rb")
       hosts.push("rb-reputation.#{cdomain}", "s3.service.#{cdomain}") if ::File.exist?("#{SCRIPTS}/rb_mail_dissection.rb")
+      hosts << "redborder-hub.#{cdomain}" if ::File.exist?('/usr/bin/redborder-satellite')
+      # The scanner reports to the webui with this name
+      hosts << "webui.service.#{cdomain}" if ::File.exist?('/usr/lib/redborder/bin/rb-scanner')
       hosts
     end
 

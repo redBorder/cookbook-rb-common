@@ -59,7 +59,7 @@ action :configure do
 
   if manager_ca
     # These services only read the CA when they start
-    ca_services = %w(redborder-monitor k2http)
+    ca_services = %w(redborder-monitor k2http redborder-satellite)
 
     ca_services.each do |ca_service|
       execute "restart_#{ca_service}_manager_ca" do
